@@ -6,6 +6,7 @@ const skillGroups = [
   {
     label: "Design",
     items: [
+      "Figma",
       "Design systems (Figma Variables & Auto Layout)",
       "Interface audits",
       "Information architecture",
@@ -17,7 +18,6 @@ const skillGroups = [
   {
     label: "Engineering & Tools",
     items: [
-      "Figma",
       "VS Code",
       "HTML",
       "CSS",
@@ -34,7 +34,7 @@ const skillGroups = [
 
 <SiteLayout
   title={"Ace Nguyen · Product design"}
-  description={"Meet Anh (Ace) Nguyen, a computing graduate in Da Nang pursuing product design. Explore a solo mobile redesign and two coding projects."}
+  description={"Ace Nguyen is a product designer in Da Nang, Vietnam, creating clear, intentional interfaces for complex products. Explore the VietJusticIA mobile redesign."}
   page={"home"}
   bodyClass={"home"}
 >
@@ -55,7 +55,7 @@ const skillGroups = [
             </svg>
           </span>
         </h1>
-        <p class="bio-lede">I design interfaces where functional clarity meets intentional visual direction - stripping away noise to help products feel effortless.</p>
+        <p class="bio-lede">I design interfaces where functional clarity meets intentional visual direction—stripping away noise to help products feel effortless.</p>
         <div class="bio-actions">
           <a class="primary-link" href="#work">Explore my work</a>
           <a class="secondary-link" href={sitePath("assets/CV_NguyenPhuocQuynhAnh.pdf")} download>Download CV</a>
@@ -78,17 +78,28 @@ const skillGroups = [
         <span id="portrait-description" class="sr-only" aria-live="polite" aria-atomic="true">Ace smiling outdoors beside a tiled tower, wearing glasses and a blue shirt.</span>
       </div>
     </section>
+    <section class="featured" id="work" aria-labelledby="featured-heading">
+      <div class="wrap feature-grid">
+        <div class="feature-text"><p class="eyebrow">Selected work · Solo mobile redesign</p>
+          <h2 id="featured-heading">VietJusticIA<br><em>redesign.</em></h2>
+          <p>Restructured navigation, inline statute verification, and lawyer handover to turn raw AI legal answers into clear, verifiable next steps.</p>
+          <a class="text-link" href={sitePath("vietjusticia.html")}>Read the design case study</a></div>
+        <a class="art-frame" href={sitePath("vietjusticia.html")} aria-label="Explore the VietJusticIA mobile redesign">
+          <span class="frame-name" aria-hidden="true">VietJusticIA / Mobile</span><span class="frame-photo"><img src={sitePath("assets/work/hero.webp")} width="1500" height="1050" alt="Hands holding a phone with the redesigned contract review open." loading="lazy"></span><i class="handles" aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
     <section class="about wrap" id="about" aria-labelledby="about-heading">
       <div class="about-intro">
         <h2 id="about-heading">About me<span class="about-period">.</span></h2>
-        <p>My path started in Computing, where I learned how systems work under the hood - and quickly realized I cared most about how people actually experience them. Today, I focus on Product Design, building structured, low-friction interfaces while working toward a broader vision in Art Direction.</p>
+        <p>My path started in Computing, where I learned how systems work under the hood—and quickly realized I cared most about how people actually experience them. Today, I focus on Product Design, building structured, low-friction interfaces while working toward a broader vision in Art Direction.</p>
         <p>I love the tension between the precision of a UI grid and the freedom of a messy pencil sketch. Whether I'm structuring a Figma component library or practicing perspective on paper, I'm always looking for ways to make complex ideas feel clear and intentional.</p>
         <a class="text-link about-resume" href={sitePath("resume.html")}><span>View my CV <span aria-hidden="true">↗</span></span></a>
       </div>
       <dl class="about-details">
         <div>
           <dt>Education</dt>
-          <dd><strong>BSc (Hons) in Computing - First Class</strong><br><span class="about-subtitle">University of Greenwich, Da Nang · 2022-2026</span></dd>
+          <dd><strong>BSc (Hons) in Computing — First Class</strong><br><span class="about-subtitle">University of Greenwich, Da Nang · 2022–2026</span></dd>
         </div>
         <div>
           <dt>Skills &amp; Tools</dt>
@@ -110,24 +121,13 @@ const skillGroups = [
               <dt>Vietnamese</dt>
               <dd>Native</dd>
               <dt>English</dt>
-              <dd>Professional working (IELTS 7.0)</dd>
+              <dd>Professional working proficiency</dd>
               <dt>Russian</dt>
               <dd>Conversational</dd>
             </dl>
           </dd>
         </div>
       </dl>
-    </section>
-    <section class="featured" id="work" aria-labelledby="featured-heading">
-      <div class="wrap feature-grid">
-        <div class="feature-text"><p class="eyebrow">Selected work · Solo mobile redesign</p>
-          <h2 id="featured-heading">VietJusticIA<br><em>redesign.</em></h2>
-          <p>Restructured navigation, inline statute verification, and lawyer handover to turn raw AI legal answers into clear, verifiable next steps.</p>
-          <a class="text-link" href={sitePath("vietjusticia.html")}>Read the design case study</a></div>
-        <a class="art-frame" href={sitePath("vietjusticia.html")} aria-label="Explore the VietJusticIA mobile redesign">
-          <span class="frame-name" aria-hidden="true">VietJusticIA / Mobile</span><span class="frame-photo"><img src={sitePath("assets/work/hero.webp")} width="1500" height="1050" alt="Hands holding a phone with the redesigned contract review open." loading="lazy"></span><i class="handles" aria-hidden="true"></i>
-        </a>
-      </div>
     </section>
     <section class="engineering wrap" id="coding" aria-labelledby="coding-heading">
       <p class="eyebrow">Development</p><h2 id="coding-heading">Coding projects<span class="blue">.</span></h2>

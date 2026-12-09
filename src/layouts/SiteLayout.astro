@@ -47,7 +47,7 @@ const previewImage = new URL(sitePath('assets/work/hero.webp'), Astro.site).href
   {!isNotFound && <header class="mast wrap">
     <a class="wordmark" href={home} aria-label="Ace Nguyen, home">Ace Nguyen<span aria-hidden="true">.</span></a>
     <nav aria-label="Main">
-      <a href={`${homeLink}#about`}>About</a><a href={`${homeLink}#work`}>Work</a><a href={sitePath('resume.html')} aria-current={isCV ? 'page' : undefined}>CV</a>
+      <a href={`${homeLink}#work`}>Work</a><a href={`${homeLink}#about`}>About</a><a href={sitePath('resume.html')} aria-current={isCV ? 'page' : undefined}>CV</a>
       <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false" hidden></button>
     </nav>
   </header>}
