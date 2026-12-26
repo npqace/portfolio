@@ -1,6 +1,14 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { sitePath } from "../site-path";
+import { links } from "../links";
+
+const flow = [
+  ["ask", "Ask in your own words", "Question box with common legal questions."],
+  ["answer", "Read the answer", "AI answer with a verdict and a law article for each point."],
+  ["choose-lawyer", "Pick a lawyer", "Two lawyers compared by fit, next free call and price."],
+  ["contract-changes", "Get it fixed", "Contract with old and new wording marked by a lawyer."],
+];
 
 const skillGroups = [
   {
@@ -39,8 +47,11 @@ const skillGroups = [
   bodyClass={"home"}
 >
   <script src="../scripts/studio.js"></script>
-  <main id="main">
-    <section class="portrait-intro wrap" aria-labelledby="home-title">
+  <main id="main" class="tour">
+    <div class="world">
+      <svg class="world-line" aria-hidden="true" focusable="false"><path /></svg>
+
+      <section class="spot intro" id="intro" aria-labelledby="home-title">
       <div class="bio">
         <p class="eyebrow">Product design · Da Nang, Vietnam</p>
         <h1 id="home-title"><span class="greeting">Hi, I’m</span>
@@ -55,12 +66,15 @@ const skillGroups = [
             </svg>
           </span>
         </h1>
-        <p class="bio-lede">I design interfaces where functional clarity meets intentional visual direction—stripping away noise to help products feel effortless.</p>
+        <p class="bio-lede">I design clear interfaces for complicated products. I studied computing first, so I also think about how they get built.</p>
         <div class="bio-actions">
-          <a class="primary-link" href="#work">Explore my work</a>
-          <a class="secondary-link" href={sitePath("assets/CV_NguyenPhuocQuynhAnh.pdf")} download>Download CV</a>
+          <a class="primary-link" href="#work">See my work</a>
+          <a class="secondary-link" href={sitePath("assets/Ace-Nguyen-CV.pdf")} download>Download CV</a>
         </div>
       </div>
+      </section>
+
+      <div class="spot portraits" data-stop="0.5 0.9">
       <div class="portrait-stack" data-portraits>
         <div class="portrait-field">
           <button class="portrait-deck" type="button" aria-label="Change portrait of Ace" aria-describedby="portrait-description" disabled>
@@ -77,29 +91,48 @@ const skillGroups = [
         </div>
         <span id="portrait-description" class="sr-only" aria-live="polite" aria-atomic="true">Ace smiling outdoors beside a tiled tower, wearing glasses and a blue shirt.</span>
       </div>
-    </section>
-    <section class="featured" id="work" aria-labelledby="featured-heading">
-      <div class="wrap feature-grid">
-        <div class="feature-text"><p class="eyebrow">Selected work · Solo mobile redesign</p>
-          <h2 id="featured-heading">VietJusticIA<br><em>redesign.</em></h2>
-          <p>Restructured navigation, inline statute verification, and lawyer handover to turn raw AI legal answers into clear, verifiable next steps.</p>
-          <a class="text-link" href={sitePath("vietjusticia.html")}>Read the design case study</a></div>
-        <a class="art-frame" href={sitePath("vietjusticia.html")} aria-label="Explore the VietJusticIA mobile redesign">
-          <span class="frame-name" aria-hidden="true">VietJusticIA / Mobile</span><span class="frame-photo"><img src={sitePath("assets/work/hero.webp")} width="1500" height="1050" alt="Hands holding a phone with the redesigned contract review open." loading="lazy"></span><i class="handles" aria-hidden="true"></i>
-        </a>
       </div>
-    </section>
-    <section class="about wrap" id="about" aria-labelledby="about-heading">
+
+      <p class="spot note loose" style="--r: 4">Open to UI/UX and product design work.</p>
+
+      <section class="spot work" id="work" aria-labelledby="featured-heading">
+        <a class="art-frame frame" data-stop="0.75 0.5" href={sitePath("vietjusticia.html")} aria-label="Read the VietJusticIA case study">
+          <span class="frame-label" aria-hidden="true">VietJusticIA redesign</span>
+          <img src={sitePath("assets/work/v2/thumbnail.webp")} width="1760" height="1376" alt="Legal clarity, confident next steps. Two phones show the VietJusticIA question screen and an answer with its legal sources." fetchpriority="high"><i class="handles" aria-hidden="true"></i>
+        </a>
+        <div class="work-card">
+          <h2 id="featured-heading">VietJusticIA redesign</h2>
+          <p>A legal app for Vietnam where you can ask a question, check the law behind the answer, and bring in a lawyer when you need one.</p>
+          <div class="bio-actions">
+            <a class="primary-link" href={sitePath("vietjusticia.html")}>Read the case study</a>
+            <a class="secondary-link" href={links.behance}>View on Behance&nbsp;<span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
+      <p class="spot note is-blue loose" style="--r: -3"><strong>4 taps to 2</strong> That’s how far away your lawyer is now.</p>
+      <img class="spot photo loose" data-stop="0.4 0.5" style="--r: 2.5" src={sitePath("assets/work/v2/in-hand.webp")} width="1500" height="1125" alt="Hands holding a phone with a contract answer open." draggable="false">
+
+      <ol class="screens" role="list" aria-label="Four screens from the redesign">
+        {flow.map(([file, name, alt], index) => (
+          <li class="spot loose" data-stop={index % 2 ? "0.5 0.68" : "0.5 0.4"} style={`--r: ${[-3, 1.5, -1.5, 3][index]}`}>
+            <span class="frame-label">{name}</span><img src={sitePath(`assets/work/v2/${file}.webp`)} width="620" height="1344" alt={alt} draggable="false">
+          </li>
+        ))}
+      </ol>
+
+      <section class="spot frame about" data-stop="0.12 0.5" id="about" aria-labelledby="about-heading">
+        <span class="frame-label" aria-hidden="true">About me</span>
       <div class="about-intro">
-        <h2 id="about-heading">About me<span class="about-period">.</span></h2>
-        <p>My path started in Computing, where I learned how systems work under the hood—and quickly realized I cared most about how people actually experience them. Today, I focus on Product Design, building structured, low-friction interfaces while working toward a broader vision in Art Direction.</p>
+        <h2 id="about-heading">About me</h2>
+        <p>My path started in Computing, where I learned how systems work under the hood, and quickly realized I cared most about how people actually experience them. Today, I focus on Product Design, building structured, low-friction interfaces while working toward a broader vision in Art Direction.</p>
         <p>I love the tension between the precision of a UI grid and the freedom of a messy pencil sketch. Whether I'm structuring a Figma component library or practicing perspective on paper, I'm always looking for ways to make complex ideas feel clear and intentional.</p>
         <a class="text-link about-resume" href={sitePath("resume.html")}><span>View my CV <span aria-hidden="true">↗</span></span></a>
       </div>
       <dl class="about-details">
         <div>
           <dt>Education</dt>
-          <dd><strong>BSc (Hons) in Computing — First Class</strong><br><span class="about-subtitle">University of Greenwich, Da Nang · 2022–2026</span></dd>
+          <dd><strong>BSc (Hons) in Computing, First Class</strong><br><span class="about-subtitle">University of Greenwich, Da Nang · 2022–2026</span></dd>
         </div>
         <div>
           <dt>Skills &amp; Tools</dt>
@@ -128,19 +161,26 @@ const skillGroups = [
           </dd>
         </div>
       </dl>
-    </section>
-    <section class="engineering wrap" id="coding" aria-labelledby="coding-heading">
-      <p class="eyebrow">Development</p><h2 id="coding-heading">Coding projects<span class="blue">.</span></h2>
-      <div class="project-list">
-        <article><p class="eyebrow">University final project · 2025</p><h3><a href={sitePath("vietjusticia-platform.html")}>VietJusticIA platform</a></h3>
+      </section>
+
+      <section class="spot coding" id="coding" aria-labelledby="coding-heading">
+        <h2 class="spot" id="coding-heading">Coding projects</h2>
+        <div class="spot" data-stop="0.88 0.5"><article class="frame is-component"><span class="frame-label" aria-hidden="true">University final project, 2025</span>
+          <h3><a href={sitePath("vietjusticia-platform.html")}>VietJusticIA platform</a></h3>
           <p>The original build behind the redesign. A mobile legal assistant and a web portal connect document lookup, consultation requests and live chat.</p>
-          <a class="text-link" href={sitePath("vietjusticia-platform.html")}>Explore the platform</a></article>
-        <article><p class="eyebrow">Club’s Week · 2024</p><h3><a href={sitePath("vstep.html")}>VSTEP Q&amp;A Bot</a></h3>
+          <ul class="stack" role="list"><li>React Native</li><li>TypeScript</li><li>FastAPI</li><li>MongoDB</li></ul>
+          <a class="text-link" href={sitePath("vietjusticia-platform.html")}>Explore the platform</a></article></div>
+        <div class="spot" data-stop="0.6 0.5"><article class="frame is-component"><span class="frame-label" aria-hidden="true">Club’s Week, 2024</span>
+          <h3><a href={sitePath("vstep.html")}>VSTEP Q&amp;A Bot</a></h3>
           <p>A bilingual exam assistant for students asking about the Vietnamese Standardized Test of English Proficiency.</p>
-          <a class="text-link" href={sitePath("vstep.html")}>Explore the chatbot</a></article>
-      </div>
-    </section>
+          <ul class="stack" role="list"><li>JavaScript</li><li>Flask</li><li>Gemini</li></ul>
+          <a class="text-link" href={sitePath("vstep.html")}>Explore the chatbot</a></article></div>
+      </section>
+
+      <section class="spot hello" data-stop="0.5 0.2" id="contact" aria-labelledby="hello-heading">
+        <h2 id="hello-heading">Say hello.</h2>
+        <div class="contact-links"><a href={links.email}>Email Ace</a><a href={links.behance}>Behance</a><a href={links.linkedin}>LinkedIn</a><a href={links.github}>GitHub</a><a href={sitePath("resume.html")}>CV</a></div>
+      </section>
+    </div>
   </main>
-  <footer class="contact"><div class="wrap contact-inner"><div><p class="eyebrow">Anh (Ace) Nguyen</p><h2>Say hello.</h2></div>
-    <div class="contact-links"><a href="mailto:acenguyen.work@gmail.com">Email Ace</a><a href="https://www.linkedin.com/in/npqace">LinkedIn</a><a href="https://github.com/npqace">GitHub</a><a href={sitePath("resume.html")}>CV</a></div></div></footer>
 </SiteLayout>

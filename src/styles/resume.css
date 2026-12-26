@@ -2,7 +2,7 @@
 .resume-tools { display: flex; justify-content: space-between; align-items: center; margin: 0 0 1rem; }
 .resume-tools span { font: 500 .84rem/1.4 "IBM Plex Mono", Consolas, monospace; text-transform: uppercase; letter-spacing: .06em; }
 .resume-tools a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 600; color: var(--blue); }
-.resume-paper { color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); padding: clamp(1.25rem, 5vw, 4rem); font: 1rem/1.45 Arial, sans-serif; }
+.resume-paper { color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); padding: clamp(1.25rem, 5vw, 4rem); font: .97rem/1.5 var(--sans); }
 .resume-header h1 { font-size: clamp(2.1rem, 4.5vw, 3.7rem); letter-spacing: -.06em; line-height: 1.05; }
 .cv-alias { display: block; margin-top: .25em; font-size: .5em; font-weight: 500; letter-spacing: -.025em; }
 .target { font-size: 1.18em; margin-top: .35em; font-weight: 600; }
@@ -12,7 +12,9 @@
 .resume-section { padding-top: 1.4em; }
 .resume-section h2 { font-size: .85em; text-transform: uppercase; letter-spacing: .11em; border-top: 1px solid var(--rule); padding-top: .74em; margin-bottom: .65em; }
 .entry { display: flex; align-items: baseline; justify-content: space-between; column-gap: 1em; }
-.entry h3 { font-size: 1.03em; line-height: 1.3; }
+.entry h3 { font-size: 1.03em; font-weight: 500; line-height: 1.3; }
+.resume-paper strong { font-weight: 650; }
+.resume-paper h3 + p, .resume-paper .entry + p { margin-top: .2em; }
 .when { font-size: .91em; color: var(--muted); white-space: nowrap; }
 .entry.next { margin-top: .7em; }
 .resume-section p+p { margin-top: .15em; }
@@ -28,16 +30,16 @@
   .when { margin: .2rem 0; }
   .resume-contact { overflow-wrap: anywhere; }
 }
-@page { size: A4; margin: 14mm 17mm; }
+@page { size: A4; margin: 12mm 16mm; }
 @media print {
   :root,body { background: white; }
   .skip,.mast,.resume-tools { display: none; }
   .resume-wrap { width: auto; max-width: none; margin: 0; }
-  .resume-paper { padding: 0; border: 0; font-size: 11pt; line-height: 1.36; }
-  .resume-header h1 { font-size: 26pt; }
-  .target { font-size: 13.5pt; }
-  .resume-contact { font-size: 10pt; margin-top: .35em; }
+  .resume-paper { padding: 0; border: 0; font-size: 9.3pt; line-height: 1.42; }
+  .resume-header h1 { font-size: 23pt; }
+  .target { font-size: 12pt; }
+  .resume-contact { font-size: 9.3pt; margin-top: .35em; }
   .resume-section { padding-top: 1em; break-inside: avoid; }
-  .resume-section h2 { font-size: 10pt; letter-spacing: .035em; padding-top: .7em; margin-bottom: .5em; }
+  .resume-section h2 { font-size: 8.6pt; letter-spacing: .035em; padding-top: .7em; margin-bottom: .5em; }
   .resume-paper a { text-underline-offset: 2px; }
 }

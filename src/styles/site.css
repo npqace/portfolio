@@ -1,20 +1,20 @@
 :root {
   color-scheme: light;
-  --paper: #f8f6f1;
-  --ink: #20201e;
-  --muted: #5b5b55;
-  --rule: #cfcdc5;
+  --paper: #f1f2f5;
+  --ink: #1b1c20;
+  --muted: #565a64;
+  --rule: #d3d6dd;
   --blue: #244bd7;
   --frame: #4162ec;
-  --panel: #eeeee7;
-  --section: #eaeae3;
+  --panel: #e8eaef;
+  --section: #e8eaef;
   --sheet: #fff;
   --on-blue: #fff;
-  --contact-bg: #232522;
+  --contact-bg: #1b1c20;
   --resume-link: #1c388c;
   --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
-  --serif: "Instrument Serif", Georgia, serif;
-  --gutter: clamp(1.4rem, 6vw, 6rem);
+  --serif: var(--sans);
+  --gutter: clamp(1.1rem, 3vw, 2.75rem);
   background: var(--paper);
   color: var(--ink);
   font: 100%/1.5 var(--sans);
@@ -22,17 +22,17 @@
 @media screen {
   :root[data-theme="dark"] {
     color-scheme: dark;
-    --paper: #191a18;
-    --ink: #f3f0e8;
-    --muted: #bbbcb3;
-    --rule: #585a52;
+    --paper: #1b1c20;
+    --ink: #f1f2f5;
+    --muted: #b3b7c2;
+    --rule: #43464f;
     --blue: #a2b6ff;
     --frame: #829eff;
-    --panel: #242622;
-    --section: #20221f;
-    --sheet: #222420;
+    --panel: #2a2c32;
+    --section: #232429;
+    --sheet: #25262b;
     --on-blue: #141d37;
-    --contact-bg: #10110f;
+    --contact-bg: #121317;
     --resume-link: #adbeff;
   }
 }
@@ -46,7 +46,7 @@ html:has(.case-study-page) { scroll-behavior: auto; view-transition-name: none; 
 }
 body, p, h1, h2, h3, dl, dd { margin: 0; }
 body { background: var(--paper); }
-.wrap { width: min(calc(100% - 2 * var(--gutter)), 84rem); margin-inline: auto; }
+.wrap { width: min(calc(100% - 2 * var(--gutter)), 100rem); margin-inline: auto; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-underline-offset: .27em; text-decoration-thickness: 1px; }
 a:hover { color: var(--blue); }
@@ -219,9 +219,9 @@ button { font: inherit; color: inherit; }
 .project-list h3 a { text-decoration: none; }
 .project-list p:not(.eyebrow),.chapter p:not(.eyebrow) { max-width: 52ch; }
 .project-list .text-link { margin-top: 1rem; }
-.contact { background: var(--contact-bg); color: #f8f6f1; }
+.contact { background: var(--contact-bg); color: #f1f2f5; }
 .contact-inner { gap: 1.3rem; flex-wrap: wrap; padding-block: clamp(3rem,6vw,6rem); }
-.contact .eyebrow { color: #cccec5; }
+.contact .eyebrow { color: #c5c9d3; }
 .contact h2 { margin-bottom: 0; font-family: var(--serif); font-style: italic; font-weight: 400; }
 .contact-links { flex-wrap: wrap; gap: .4rem 1.5rem; }
 .contact a:hover { color: #c3d0ff; }

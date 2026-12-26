@@ -65,14 +65,14 @@
 <text fill="#1E40AF" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="16" font-weight="bold" letter-spacing="0px"><tspan x="34.5" y="502.88">Unemployment Allowance Claim</tspan></text>
 <text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" letter-spacing="0px"><tspan x="34.5" y="523.41">Processing: 5 Working Days</tspan></text>
 <path d="M204.5 515C204.5 512.791 206.291 511 208.5 511H346.5C348.709 511 350.5 512.791 350.5 515V523C350.5 525.209 348.709 527 346.5 527H208.5C206.291 527 204.5 525.209 204.5 523V515Z" fill="#F8FAFC"/>
-<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" letter-spacing="0px"><tspan x="208.5" y="523.41">Submit withing 90 days</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" letter-spacing="0px"><tspan x="208.5" y="523.41">Submit within 90 days</tspan></text>
 <path d="M34.5 535H358.5" stroke="#E2E8F0"/>
 <path d="M34.5 547C34.5 544.791 36.2909 543 38.5 543H132.5C134.709 543 136.5 544.791 136.5 547V555C136.5 557.209 134.709 559 132.5 559H38.5C36.2909 559 34.5 557.209 34.5 555V547Z" fill="#F8FAFC"/>
 <text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" letter-spacing="0px"><tspan x="38.5" y="555.41">5-Step Schema</tspan></text>
 <path d="M144.5 547C144.5 544.791 146.291 543 148.5 543H247.5C249.709 543 251.5 544.791 251.5 547V555C251.5 557.209 249.709 559 247.5 559H148.5C146.291 559 144.5 557.209 144.5 555V547Z" fill="#F8FAFC"/>
 <text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" letter-spacing="0px"><tspan x="148.5" y="555.41">Dossier (4 Docs)</tspan></text>
 <path d="M259.5 547C259.5 544.791 261.291 543 263.5 543H351.5C353.709 543 355.5 544.791 355.5 547V555C355.5 557.209 353.709 559 351.5 559H263.5C261.291 559 259.5 557.209 259.5 555V547Z" fill="#F8FAFC"/>
-<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" letter-spacing="0px"><tspan x="263.5" y="555.41">From 03/BHTN</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" letter-spacing="0px"><tspan x="263.5" y="555.41">Form 03/BHTN</tspan></text>
 <path d="M29.5 584.5H363.5C369.851 584.5 375 589.649 375 596V700C375 706.351 369.851 711.5 363.5 711.5H29.5C23.1487 711.5 18 706.351 18 700V596C18 589.649 23.1487 584.5 29.5 584.5Z" fill="white"/>
 <path d="M29.5 584.5H363.5C369.851 584.5 375 589.649 375 596V700C375 706.351 369.851 711.5 363.5 711.5H29.5C23.1487 711.5 18 706.351 18 700V596C18 589.649 23.1487 584.5 29.5 584.5Z" stroke="#CBD5E1"/>
 <path d="M34.5 605C34.5 602.791 36.2909 601 38.5 601H98.5C100.709 601 102.5 602.791 102.5 605V611C102.5 613.209 100.709 615 98.5 615H38.5C36.2909 615 34.5 613.209 34.5 611V605Z" fill="#F1F5F9"/>
@@ -80,7 +80,7 @@
 <text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="10" letter-spacing="0px"><tspan x="110.5" y="611.675">Land Registration Office</tspan></text>
 <path d="M264.5 605C264.5 602.791 266.291 601 268.5 601H354.5C356.709 601 358.5 602.791 358.5 605V613C358.5 615.209 356.709 617 354.5 617H268.5C266.291 617 264.5 615.209 264.5 613V605Z" fill="#FFFBEB"/>
 <text fill="#92400E" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" font-weight="bold" letter-spacing="0px"><tspan x="268.5" y="613.41">0.5% Reg. Fee</tspan></text>
-<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="16" font-weight="bold" letter-spacing="0px"><tspan x="34.5" y="638.88">Social Insurance One-Time withdrawal</tspan></text>
+<text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="16" font-weight="bold" letter-spacing="0px"><tspan x="34.5" y="638.88">Land Title Registration</tspan></text>
 <text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" letter-spacing="0px"><tspan x="34.5" y="659.41">Processing: 10 Working Days</tspan></text>
 <path d="M209.5 651C209.5 648.791 211.291 647 213.5 647H363.5C365.709 647 367.5 648.791 367.5 651V659C367.5 661.209 365.709 663 363.5 663H213.5C211.291 663 209.5 661.209 209.5 659V651Z" fill="#F8FAFC"/>
 <text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" letter-spacing="0px"><tspan x="213.5" y="659.41">Land Law 2024 Standard</tspan></text>
@@ -126,19 +126,19 @@
 <g filter="url(#filter4_iii_40000469_7597)">
 </g>
 <g style="mix-blend-mode:plus-darker">
-<text fill="#1A1A1A" style="white-space: pre" xml:space="preserve" font-family="SF Pro, Arial, sans-serif" font-size="17" font-weight="510" letter-spacing="0px"><tspan x="343.744" y="179.043">&#x100184;</tspan></text>
+<path d="M348.24 166.54L361.24 179.54M361.24 166.54L348.24 179.54" stroke="#1A1A1A" stroke-width="1.80" stroke-linecap="round"/>
 </g>
 <path d="M0 203H393" stroke="#E2E8F0"/>
 <text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" font-weight="bold" letter-spacing="0px"><tspan x="16" y="231.41">SORT PROCEDURES BY</tspan></text>
 <path d="M24 243.5H123C127.142 243.5 130.5 246.858 130.5 251V269C130.5 273.142 127.142 276.5 123 276.5H24C19.8579 276.5 16.5 273.142 16.5 269V251C16.5 246.987 19.6514 243.711 23.6143 243.51L24 243.5Z" fill="#EFF6FF"/>
 <path d="M24 243.5H123C127.142 243.5 130.5 246.858 130.5 251V269C130.5 273.142 127.142 276.5 123 276.5H24C19.8579 276.5 16.5 273.142 16.5 269V251C16.5 246.987 19.6514 243.711 23.6143 243.51L24 243.5Z" stroke="#1E40AF"/>
-<text fill="#1E40AF" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" font-weight="bold" letter-spacing="0px"><tspan x="30.5" y="264.41">Codes &#38; Laws</tspan></text>
+<text text-anchor="middle" fill="#1E40AF" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" font-weight="bold" letter-spacing="0px"><tspan x="73.5" y="264.41">Relevance</tspan></text>
 <path d="M147 243.5H246C250.142 243.5 253.5 246.858 253.5 251V269C253.5 273.142 250.142 276.5 246 276.5H147C142.858 276.5 139.5 273.142 139.5 269V251C139.5 246.987 142.651 243.711 146.614 243.51L147 243.5Z" fill="#F8FAFC"/>
 <path d="M147 243.5H246C250.142 243.5 253.5 246.858 253.5 251V269C253.5 273.142 250.142 276.5 246 276.5H147C142.858 276.5 139.5 273.142 139.5 269V251C139.5 246.987 142.651 243.711 146.614 243.51L147 243.5Z" stroke="#E2E8F0"/>
-<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" letter-spacing="0px"><tspan x="172.5" y="264.41">Decrees</tspan></text>
+<text text-anchor="middle" fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" letter-spacing="0px"><tspan x="196.5" y="264.41">Fastest</tspan></text>
 <path d="M270 243.5H369C373.142 243.5 376.5 246.858 376.5 251V269C376.5 273.142 373.142 276.5 369 276.5H270C265.858 276.5 262.5 273.142 262.5 269V251C262.5 246.987 265.651 243.711 269.614 243.51L270 243.5Z" fill="#F8FAFC"/>
 <path d="M270 243.5H369C373.142 243.5 376.5 246.858 376.5 251V269C376.5 273.142 373.142 276.5 369 276.5H270C265.858 276.5 262.5 273.142 262.5 269V251C262.5 246.987 265.651 243.711 269.614 243.51L270 243.5Z" stroke="#E2E8F0"/>
-<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" letter-spacing="0px"><tspan x="293" y="264.41">Circulars</tspan></text>
+<text text-anchor="middle" fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" letter-spacing="0px"><tspan x="319.5" y="264.41">Lowest Fee</tspan></text>
 <text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" font-weight="bold" letter-spacing="0px"><tspan x="16" y="301.41">SUBMISSION METHOD</tspan></text>
 <path d="M24 313.5H123C127.142 313.5 130.5 316.858 130.5 321V339C130.5 343.142 127.142 346.5 123 346.5H24C19.8579 346.5 16.5 343.142 16.5 339V321C16.5 316.987 19.6514 313.711 23.6143 313.51L24 313.5Z" fill="#EFF6FF"/>
 <path d="M24 313.5H123C127.142 313.5 130.5 316.858 130.5 321V339C130.5 343.142 127.142 346.5 123 346.5H24C19.8579 346.5 16.5 343.142 16.5 339V321C16.5 316.987 19.6514 313.711 23.6143 313.51L24 313.5Z" stroke="#1E40AF"/>
@@ -172,18 +172,18 @@
 <path d="M208.5 467.5H369C373.142 467.5 376.5 470.858 376.5 475V493C376.5 497.142 373.142 500.5 369 500.5H208.5C204.358 500.5 201 497.142 201 493V475C201 470.858 204.358 467.5 208.5 467.5Z" stroke="#E2E8F0"/>
 <text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" letter-spacing="0px"><tspan x="217.5" y="488.41">Police / Traffic Dept.</tspan></text>
 <text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" font-weight="bold" letter-spacing="0px"><tspan x="16" y="525.41">PROCESSING TIME</tspan></text>
-<path d="M24 537.5H73C77.1421 537.5 80.5 540.858 80.5 545V563C80.5 567.142 77.1421 570.5 73 570.5H24C19.8579 570.5 16.5 567.142 16.5 563V545C16.5 540.858 19.8579 537.5 24 537.5Z" fill="#F8FAFC"/>
-<path d="M24 537.5H73C77.1421 537.5 80.5 540.858 80.5 545V563C80.5 567.142 77.1421 570.5 73 570.5H24C19.8579 570.5 16.5 567.142 16.5 563V545C16.5 540.858 19.8579 537.5 24 537.5Z" stroke="#E2E8F0"/>
-<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" letter-spacing="0px"><tspan x="25" y="558.41">All Time</tspan></text>
-<path d="M97 537.5H188C192.142 537.5 195.5 540.858 195.5 545V563C195.5 567.142 192.142 570.5 188 570.5H97C92.8579 570.5 89.5 567.142 89.5 563V545C89.5 540.858 92.8579 537.5 97 537.5Z" fill="#EFF6FF"/>
-<path d="M97 537.5H188C192.142 537.5 195.5 540.858 195.5 545V563C195.5 567.142 192.142 570.5 188 570.5H97C92.8579 570.5 89.5 567.142 89.5 563V545C89.5 540.858 92.8579 537.5 97 537.5Z" stroke="#1E40AF"/>
-<text fill="#1E40AF" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" font-weight="bold" letter-spacing="0px"><tspan x="115.5" y="558.41">1-5 Days</tspan></text>
-<path d="M212 537.5H303C307.142 537.5 310.5 540.858 310.5 545V563C310.5 567.142 307.142 570.5 303 570.5H212C207.858 570.5 204.5 567.142 204.5 563V545C204.5 540.858 207.858 537.5 212 537.5Z" fill="#EFF6FF"/>
-<path d="M212 537.5H303C307.142 537.5 310.5 540.858 310.5 545V563C310.5 567.142 307.142 570.5 303 570.5H212C207.858 570.5 204.5 567.142 204.5 563V545C204.5 540.858 207.858 537.5 212 537.5Z" stroke="#1E40AF"/>
-<text fill="#1E40AF" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" font-weight="bold" letter-spacing="0px"><tspan x="226.5" y="558.41">6-15 Days</tspan></text>
-<path d="M327 537.5H369C373.142 537.5 376.5 540.858 376.5 545V563C376.5 567.142 373.142 570.5 369 570.5H327C322.858 570.5 319.5 567.142 319.5 563V545C319.5 540.858 322.858 537.5 327 537.5Z" fill="#F8FAFC"/>
-<path d="M327 537.5H369C373.142 537.5 376.5 540.858 376.5 545V563C376.5 567.142 373.142 570.5 369 570.5H327C322.858 570.5 319.5 567.142 319.5 563V545C319.5 540.858 322.858 537.5 327 537.5Z" stroke="#E2E8F0"/>
-<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" letter-spacing="0px"><tspan x="328" y="558.41">Pre-19</tspan></text>
+<path d="M24.0 537.5H50.0C54.142 537.5 57.5 540.858 57.5 545V563C57.5 567.142 54.142 570.5 50.0 570.5H24.0C19.858 570.5 16.5 567.142 16.5 563V545C16.5 540.858 19.858 537.5 24.0 537.5Z" fill="#F8FAFC"/>
+<path d="M24.0 537.5H50.0C54.142 537.5 57.5 540.858 57.5 545V563C57.5 567.142 54.142 570.5 50.0 570.5H24.0C19.858 570.5 16.5 567.142 16.5 563V545C16.5 540.858 19.858 537.5 24.0 537.5Z" stroke="#E2E8F0"/>
+<text text-anchor="middle" fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" letter-spacing="0px"><tspan x="37" y="558.41">Any</tspan></text>
+<path d="M74.0 537.5H172.0C176.142 537.5 179.5 540.858 179.5 545V563C179.5 567.142 176.142 570.5 172.0 570.5H74.0C69.858 570.5 66.5 567.142 66.5 563V545C66.5 540.858 69.858 537.5 74.0 537.5Z" fill="#EFF6FF"/>
+<path d="M74.0 537.5H172.0C176.142 537.5 179.5 540.858 179.5 545V563C179.5 567.142 176.142 570.5 172.0 570.5H74.0C69.858 570.5 66.5 567.142 66.5 563V545C66.5 540.858 69.858 537.5 74.0 537.5Z" stroke="#1E40AF"/>
+<text text-anchor="middle" fill="#1E40AF" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" font-weight="bold" letter-spacing="0px"><tspan x="123" y="558.41">1-5 Days</tspan></text>
+<path d="M196.0 537.5H294.0C298.142 537.5 301.5 540.858 301.5 545V563C301.5 567.142 298.142 570.5 294.0 570.5H196.0C191.858 570.5 188.5 567.142 188.5 563V545C188.5 540.858 191.858 537.5 196.0 537.5Z" fill="#EFF6FF"/>
+<path d="M196.0 537.5H294.0C298.142 537.5 301.5 540.858 301.5 545V563C301.5 567.142 298.142 570.5 294.0 570.5H196.0C191.858 570.5 188.5 567.142 188.5 563V545C188.5 540.858 191.858 537.5 196.0 537.5Z" stroke="#1E40AF"/>
+<text text-anchor="middle" fill="#1E40AF" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" font-weight="bold" letter-spacing="0px"><tspan x="245" y="558.41">6-15 Days</tspan></text>
+<path d="M318.0 537.5H369.0C373.142 537.5 376.5 540.858 376.5 545V563C376.5 567.142 373.142 570.5 369.0 570.5H318.0C313.858 570.5 310.5 567.142 310.5 563V545C310.5 540.858 313.858 537.5 318.0 537.5Z" fill="#F8FAFC"/>
+<path d="M318.0 537.5H369.0C373.142 537.5 376.5 540.858 376.5 545V563C376.5 567.142 373.142 570.5 369.0 570.5H318.0C313.858 570.5 310.5 567.142 310.5 563V545C310.5 540.858 313.858 537.5 318.0 537.5Z" stroke="#E2E8F0"/>
+<text text-anchor="middle" fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" letter-spacing="0px"><tspan x="343.5" y="558.41">16+ Days</tspan></text>
 <path d="M28 583.5H365C371.351 583.5 376.5 588.649 376.5 595V621C376.5 627.351 371.351 632.5 365 632.5H28C21.6487 632.5 16.5 627.351 16.5 621V595L16.5146 594.408C16.8227 588.332 21.8472 583.5 28 583.5Z" fill="#F8FAFC"/>
 <path d="M28 583.5H365C371.351 583.5 376.5 588.649 376.5 595V621C376.5 627.351 371.351 632.5 365 632.5H28C21.6487 632.5 16.5 627.351 16.5 621V595L16.5146 594.408C16.8227 588.332 21.8472 583.5 28 583.5Z" stroke="#E2E8F0"/>
 <text fill="#0F172A" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="14" font-weight="bold" letter-spacing="0px"><tspan x="33" y="613.145">Free State Fee Procedures Only </tspan></text>

@@ -44,7 +44,7 @@
 <path d="M358 226.5H442C446.142 226.5 449.5 229.858 449.5 234V256C449.5 260.142 446.142 263.5 442 263.5H358C353.858 263.5 350.5 260.142 350.5 256V234C350.5 229.858 353.858 226.5 358 226.5Z" stroke="#E2E8F0"/>
 <text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="14" letter-spacing="0px"><tspan x="367.153" y="250.145">Decisions</tspan></text>
 <rect width="390" height="502" transform="translate(1.5 272)" fill="#F8FAFC"/>
-<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" font-weight="bold" letter-spacing="0px"><tspan x="17.5" y="292.41">CORE STATUSES &#38; NATIONAL CODES</tspan></text>
+<text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" font-weight="bold" letter-spacing="0px"><tspan x="17.5" y="292.41">CORE STATUTES &#38; NATIONAL CODES</tspan></text>
 <path d="M29.5 304.5H363.5C369.851 304.5 375 309.649 375 316V438C375 444.351 369.851 449.5 363.5 449.5H29.5C23.1487 449.5 18 444.351 18 438V316C18 309.649 23.1487 304.5 29.5 304.5Z" fill="white"/>
 <path d="M29.5 304.5H363.5C369.851 304.5 375 309.649 375 316V438C375 444.351 369.851 449.5 363.5 449.5H29.5C23.1487 449.5 18 444.351 18 438V316C18 309.649 23.1487 304.5 29.5 304.5Z" stroke="#CBD5E1"/>
 <path d="M34.5 325C34.5 322.791 36.2909 321 38.5 321H125.5C127.709 321 129.5 322.791 129.5 325V331C129.5 333.209 127.709 335 125.5 335H38.5C36.2909 335 34.5 333.209 34.5 331V325Z" fill="#EFF6FF"/>
@@ -135,7 +135,7 @@
 <g filter="url(#filter4_iii_40000469_7474)">
 </g>
 <g style="mix-blend-mode:plus-darker">
-<text fill="#1A1A1A" style="white-space: pre" xml:space="preserve" font-family="SF Pro, Arial, sans-serif" font-size="17" font-weight="510" letter-spacing="0px"><tspan x="343.744" y="179.043">&#x100184;</tspan></text>
+<path d="M348.24 166.54L361.24 179.54M361.24 166.54L348.24 179.54" stroke="#1A1A1A" stroke-width="1.80" stroke-linecap="round"/>
 </g>
 <path d="M0 203H393" stroke="#E2E8F0"/>
 <text fill="#475569" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="12" font-weight="bold" letter-spacing="0px"><tspan x="16" y="231.41">VALIDITY STATUS</tspan></text>
@@ -199,7 +199,7 @@
 <path d="M28 583.5H365C371.351 583.5 376.5 588.649 376.5 595V621C376.5 627.351 371.351 632.5 365 632.5H28C21.6487 632.5 16.5 627.351 16.5 621V595L16.5146 594.408C16.8227 588.332 21.8472 583.5 28 583.5Z" fill="#FFFBEB"/>
 <path d="M28 583.5H365C371.351 583.5 376.5 588.649 376.5 595V621C376.5 627.351 371.351 632.5 365 632.5H28C21.6487 632.5 16.5 627.351 16.5 621V595L16.5146 594.408C16.8227 588.332 21.8472 583.5 28 583.5Z" stroke="#FDE68A"/>
 <path d="M41.1471 603.689L40.6612 601.528C40.5916 601.219 40.317 601 40 601C39.683 601 39.4084 601.219 39.3388 601.528L38.8529 603.689C38.497 605.266 37.2659 606.497 35.6889 606.853L33.5284 607.339C33.2195 607.408 33 607.683 33 608C33 608.317 33.2195 608.592 33.5284 608.661L35.6889 609.147C37.2659 609.503 38.497 610.734 38.8529 612.311L39.3388 614.472C39.4084 614.781 39.683 615 40 615C40.317 615 40.5916 614.781 40.6612 614.472L41.1471 612.311C41.503 610.734 42.7341 609.503 44.3111 609.147L46.4716 608.661C46.7805 608.592 47 608.317 47 608C47 607.683 46.7805 607.408 46.4716 607.339L44.3111 606.853C42.7341 606.497 41.503 605.266 41.1471 603.689Z" fill="#92400E"/>
-<text fill="#92400E" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="14" font-weight="bold" letter-spacing="0px"><tspan x="51" y="613.145">Only Statuses Cited in My AI Chats</tspan></text>
+<text fill="#92400E" style="white-space: pre" xml:space="preserve" font-family="Be Vietnam Pro, Arial, sans-serif" font-size="14" font-weight="bold" letter-spacing="0px"><tspan x="51" y="613.145">Only Statutes Cited in My AI Chats</tspan></text>
 <path d="M306 608C306 601.373 311.373 596 318 596H348C354.627 596 360 601.373 360 608C360 614.627 354.627 620 348 620H318C311.373 620 306 614.627 306 608Z" fill="#3C3C43" fill-opacity="0.3"/>
 <path d="M308 608C308 602.477 312.477 598 318 598H326C331.523 598 336 602.477 336 608C336 613.523 331.523 618 326 618H318C312.477 618 308 613.523 308 608Z" fill="white"/>
 <mask id="path-150-inside-3_40000469_7474" fill="white">

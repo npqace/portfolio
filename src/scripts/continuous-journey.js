@@ -7,7 +7,7 @@ const journey = document.querySelector("#continuous-journey");
 const overlay = journey.querySelector(".journey-line-overlay");
 const progress = overlay.querySelector(".journey-path-progress");
 const tip = overlay.querySelector(".journey-path-tip");
-const singleColumn = matchMedia("(width < 768px)");
+const singleColumn = matchMedia("(width < 340px)");
 const steps = [...journey.querySelectorAll("[data-journey-step]")].map(card => ({
   card,
   frame: card.querySelector(".journey-phone"),

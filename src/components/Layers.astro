@@ -1,0 +1,29 @@
+---
+import { links } from "../links";
+
+interface Props {
+  layers: { id: string; label: string; child?: boolean }[];
+}
+const { layers } = Astro.props;
+---
+
+<aside class="layers">
+  <nav aria-label="On this page">
+    <p class="layers-title">Layers</p>
+    <ul role="list">
+      {layers.map(({ id, label, child }) => (
+        <li><a href={`#${id}`} data-layer class:list={[{ "is-child": child }]}>
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 2v12M11 2v12M2 5h12M2 11h12" /></svg>{label}
+        </a></li>
+      ))}
+    </ul>
+  </nav>
+  <div class="layers-links">
+    <p class="layers-title">Links</p>
+    <ul role="list">
+      <li><a href={links.behance}>Behance <span aria-hidden="true">↗</span></a></li>
+      <li><a href={links.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a></li>
+      <li><a href={links.github}>GitHub <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </div>
+</aside>

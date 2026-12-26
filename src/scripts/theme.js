@@ -17,7 +17,7 @@
   function applyTheme() {
     const dark = preference === "dark" || (preference !== "light" && system.matches);
     root.dataset.theme = dark ? "dark" : "light";
-    chromeColor.content = dark ? "#191a18" : "#f8f6f1";
+    chromeColor.content = dark ? "#1b1c20" : "#f1f2f5";
     if (button) {
       button.setAttribute("aria-pressed", String(dark));
       button.title = dark ? "Switch to light mode" : "Switch to dark mode";
