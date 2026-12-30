@@ -2,287 +2,306 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { sitePath } from "../site-path";
 import { links } from "../links";
-import "../styles/redesign.css";
-import ProcessPipeline from "../components/ProcessPipeline.astro";
-import CaseDiagram from "../components/CaseDiagram.astro";
+import "../styles/case-next.css";
 
-const journeyChapters = [
-  {
-    id: "access", title: "Get in", watermark: "Get in",
-    description: "You can ask a question straight away. An account is only needed to save a chat or contact a lawyer.",
-    rows: [
-      { label: "New here", screens: [
-        ["welcome", "Welcome", "Welcome screen with a sample question and answer, and buttons to ask or sign in."],
-        ["create-account", "Add a phone number", "Phone number field with an error explaining the number is one digit short."],
-        ["enter-code", "Enter the code", "Six-digit code entry with a countdown to resend."],
-      ] },
-      { label: "Coming back", screens: [
-        ["sign-in", "Sign in", "Sign in with a password, Face ID or VNeID."],
-        ["reset-password", "Reset the password", "Field to request a reset code."],
-        ["new-password", "Choose a new one", "New password field with its requirements."],
-      ] },
-    ],
-  },
-  {
-    id: "assistant", title: "Ask and check", watermark: "Ask",
-    description: "Each point in an answer gets a verdict and a link to the article behind it. When the AI can’t be sure, it says so.",
-    rows: [
-      { label: "Ask", screens: [
-        ["ask", "Ask in your own words", "Question box with an option to add a document, and common questions below."],
-        ["checking", "It checks the law", "Progress steps while the AI reads the contract and checks the law."],
-        ["answer", "Read the answer", "Answer with a verdict and a cited article for each contract term."],
-      ] },
-      { label: "Check", screens: [
-        ["source", "See the exact words", "Article 17 of the Labour Code opened over the chat, with the cited clause highlighted."],
-        ["not-sure", "When it isn’t sure", "The AI says it can’t answer yet and lists what would help."],
-        ["past-chats", "Come back later", "List of past chats."],
-      ] },
-    ],
-  },
-  {
-    id: "handoff", title: "Bring in a lawyer", watermark: "Lawyer",
-    description: "You choose what to share and see the price before you decide. The question and its sources travel with you.",
-    rows: [
-      { label: "Share", screens: [
-        ["share", "Choose what to share", "The brief written by the AI, with switches for the chat, contract and phone number."],
-        ["choose-lawyer", "Pick a lawyer", "Lawyers compared by fit, next free call and price."],
-        ["brief-sent", "Brief sent", "Confirmation with the next steps and times."],
-      ] },
-      { label: "Follow up", screens: [
-        ["requests", "Follow the request", "Active requests with their stage and what happens next."],
-        ["lawyer-chat", "Talk to the lawyer", "Chat with a lawyer, with the brief pinned at the top."],
-        ["contract-changes", "Get the contract back", "Old and new wording side by side, with the article behind each change."],
-      ] },
-    ],
-  },
-  {
-    id: "lookup", title: "Look up a law", watermark: "Law",
-    description: "Laws and procedures share one search. Each law shows whether it still applies today.",
-    rows: [
-      { label: "Find", screens: [
-        ["lookup", "Open Lookup", "Search field, saved reading and popular laws and procedures."],
-        ["search", "Search", "Results for probation, with matching articles from the Labour Code."],
-        ["filter", "Narrow it down", "Filters for status, type and topic."],
-      ] },
-      { label: "Read", screens: [
-        ["read-law", "Read the law", "Article 17 in one column with the cited clause highlighted."],
-        ["law-changing", "Know when it changes", "Land Law 2024 with a notice that a new law starts on 1 July 2027."],
-        ["procedure", "Follow a procedure", "Steps, times and documents for labour dispute mediation."],
-      ] },
-    ],
-  },
-];
+const v2 = (name: string) => sitePath(`assets/work/v2/${name}.webp`);
+const old = (name: string) => sitePath(`assets/work/audit/${name}.webp`);
 
 const layers = [
-  { id: "brief", label: "Overview" },
-  { id: "audit", label: "Problem and solution" },
-  { id: "flow", label: "User flow" },
-  { id: "structure", label: "Sitemap" },
-  { id: "system", label: "Design system" },
+  { id: "overview", label: "Overview" },
+  { id: "audit", label: "Audit" },
+  { id: "structure", label: "Structure" },
   { id: "wireframes", label: "Wireframes" },
-  { id: "continuous-journey", label: "Final design" },
-  ...journeyChapters.map(({ id, title }) => ({ id, label: title, child: true })),
+  { id: "system", label: "Design system" },
+  { id: "final", label: "Final design" },
+  { id: "ask", label: "Ask and check", child: true },
+  { id: "lawyer", label: "Bring in a lawyer", child: true },
+  { id: "changes", label: "When a law changes", child: true },
+  { id: "journey", label: "More of the journey", child: true },
   { id: "outcome", label: "Outcome" },
+];
+
+// Hotspots are percentages of the screen: left, top, width, height.
+const oldRoute = [
+  { src: old("old-chat"), alt: "Original app: an empty chat with a menu icon in the top corner.", step: "Open the menu", label: "Menu icon", spot: [83, 2, 14, 7] },
+  { src: old("old-menu"), alt: "Original app: full-screen menu with five entries in Vietnamese.", step: "My requests", label: "Yêu cầu của tôi (My requests)", spot: [2.3, 55.9, 95.3, 7.3] },
+  { src: old("old-requests"), alt: "Original app: a list with one request.", step: "View details", label: "View Details", spot: [6, 30.4, 31, 5.4] },
+  { src: old("old-details"), alt: "Original app: request details and the assigned lawyer.", step: "Start the conversation", label: "Bắt đầu cuộc trò chuyện (Start the conversation)", spot: [2.6, 67, 94.8, 7], drawn: true },
+  { src: old("old-lawyer-chat"), alt: "Original app: the chat with the lawyer." },
+];
+const newRoute = [
+  { src: v2("ask"), alt: "Redesign: question screen with five tabs along the bottom.", step: "Requests tab", label: "Requests tab", spot: [60, 90.5, 19, 7] },
+  { src: v2("requests"), alt: "Redesign: requests, each with an Open chat button.", step: "Open chat", label: "Open chat", spot: [8.4, 57.1, 60.3, 5.3] },
+  { src: v2("lawyer-chat"), alt: "Redesign: the chat with the lawyer, with the brief pinned at the top." },
+];
+const players = [
+  { id: "old", name: "Original app", route: oldRoute },
+  { id: "new", name: "Redesign", route: newRoute },
+];
+
+const tabs = [
+  { name: "Lookup", icon: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6", items: ["Search results", "Filter", "Read the law", "Follow a procedure"] },
+  { name: "Lawyers", icon: "m14 13-7.500 7.500a2.100 2.100 0 0 1-3-3L11 10M16 16l6-6M8 8l6-6M9 7l8 8M21 11l-8-8", items: ["Find a lawyer", "Lawyer profile"] },
+  { name: "Ask", icon: "M12 3c.8 5.500 3.500 8.200 9 9-5.500.800-8.200 3.500-9 9-.800-5.500-3.500-8.200-9-9 5.500-.800 8.200-3.500 9-9z", items: ["Answer with sources", "Source", "Past chats", "Check what you share", "Choose a lawyer", "Brief sent"] },
+  { name: "Requests", icon: "M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18M8 12l3 3 5-6", items: ["Case details", "Chat with your lawyer", "Contract with changes", "Closed requests"] },
+  { name: "Profile", icon: "M12 4a3.500 3.500 0 1 1 0 7 3.500 3.500 0 0 1 0-7M5 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2", items: ["Saved laws", "My documents", "Notifications", "Text size and language", "Sign-in and security", "Who can see my briefs", "Help and contact"] },
+];
+
+const colours = [
+  ["The AI", "And anything you can tap", "#1e40af"], ["A lawyer", "Always a real person", "#0f766e"],
+  ["Allowed", "Or still in force", "#15803d"], ["Depends", "Check before you decide", "#92400e"],
+  ["Not allowed", "Or no longer in force", "#b91c1c"],
+];
+
+const rest = [
+  ["welcome", "Welcome"], ["create-account", "Add a phone number"], ["enter-code", "Enter the code"], ["sign-in", "Sign in"],
+  ["checking", "Checking the law"], ["past-chats", "Past chats"], ["requests", "Requests"], ["lawyer-chat", "Chat with the lawyer"],
+  ["lookup", "Lookup"], ["search", "Search"], ["filter", "Filter"], ["read-law", "Read the law"], ["procedure", "Follow a procedure"],
 ];
 ---
 
 <SiteLayout
-  title={"VietJusticIA redesign · Ace Nguyen"}
-  description={"Ace Nguyen’s solo mobile redesign of VietJusticIA connects cited legal answers, document lookup and consultations with a lawyer."}
-  bodyClass="case-study-page redesign"
+  title="VietJusticIA redesign · Ace Nguyen"
+  description="Try the original VietJusticIA app, then the redesign. A solo mobile redesign that connects legal answers, the law and real lawyers."
+  bodyClass="case-study-page nx"
   layers={layers}
 >
   <Fragment slot="head">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;family=Source+Serif+4:wght@400;600&amp;display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&amp;display=swap">
   </Fragment>
-  <script src="../scripts/redesign.js"></script>
-  <script src="../scripts/continuous-journey.js"></script>
+  <script src="../scripts/case-next.js"></script>
+
   <main id="main">
-    <section class="case-intro wrap redesign-intro" aria-labelledby="case-title">
-      <div>
-        <p class="eyebrow">Solo product design · Mobile app</p>
-        <h1 id="case-title">VietJusticIA<span class="blue">.</span></h1>
-        <p class="case-deck">From a legal question to a lawyer.</p>
-        <p class="redesign-intro-copy">A redesign for people in Vietnam who need to check a legal answer, read its source and decide what to do next.</p>
-        <div class="bio-actions"><a class="primary-link" href="#continuous-journey">See the final design</a><a class="secondary-link" href={links.behance}>View on Behance&nbsp;<span aria-hidden="true">↗</span></a></div>
-      </div>
-      <div class="art-frame"><img class="cover-board" src={sitePath("assets/work/v2/thumbnail.webp")} width="1760" height="1376" alt="Legal clarity, confident next steps. Two phones show the question screen and an answer with its legal sources." fetchpriority="high"><i class="handles" aria-hidden="true"></i></div>
-    </section>
-    <section class="wrap case-stats" aria-label="VietJusticIA at a glance">
-      <dl class="case-metrics">
-        <div><dt>To reach your lawyer from the chat</dt><dd><s>4</s> 2 <small>taps</small></dd></div>
-        <div><dt>Always on screen, instead of behind a menu</dt><dd>5 <small>tabs</small></dd></div>
-        <div><dt>In English, with the main journey in Vietnamese</dt><dd>51 <small>screens</small></dd></div>
-      </dl>
-    </section>
-    <nav class="phase-nav" id="contents" aria-labelledby="contents-title">
-      <div class="wrap">
-        <h2 id="contents-title">Contents</h2>
-        <ol class="contents-list" role="list">
-          {layers.filter(({ child }) => !child).map(({ id, label }, index) => <li><a href={`#${id}`}><span aria-hidden="true">{index + 1}</span>{label}</a></li>)}
-        </ol>
-      </div>
-    </nav>
-    <section class="editorial-band"><div class="editorial-section wrap briefing" id="brief">
-      <div><p class="eyebrow chapter-tag"><span>1</span>Overview</p><h2>Where do you start with a legal question?</h2></div>
-      <div><p class="vj-lede">I built the original VietJusticIA for my computing degree. For this solo redesign, I followed one question across the app. What happens when a graduate is asked to hand over their original diploma for a first job?</p>
-      <p>A reader might find what they need in the Labour Code. If they want a lawyer’s opinion, they should be able to take the question, the cited article and the conversation with them.</p>
-      <dl class="credits"><div><dt>Designed for</dt><dd>Citizens and small-business owners in Vietnam</dd></div><div><dt>My role</dt><dd>Solo product designer</dd></div><div><dt>Scope</dt><dd>Interface audit, information architecture, wireframes, visual identity and mobile UI</dd></div></dl></div>
-    </div></section>
-    <section class="editorial-band"><div class="editorial-section wrap" id="audit">
-      <div class="vj-heading"><div><p class="eyebrow chapter-tag"><span>2</span>Problem and solution</p><h2>The menu hid the next step.</h2></div><p>Reaching your lawyer from the chat took four taps. Opening a document or a lawyer’s profile took three taps from the chat. I traced both paths, then looked at what happened when a reader hit an error.</p></div>
-      <h3 class="audit-label">Original app</h3>
-      <div class="audit-gallery">
-        <figure>
-          <a class="evidence" data-enlarge href={sitePath("assets/work/audit-menu.webp")} aria-label="Enlarge navigation menu">
-            <img src={sitePath("assets/work/audit-menu.webp")} width="439" height="848" alt="Navigation menu with Vietnamese entries for legal lookup and contacting a lawyer." loading="lazy">
-          </a>
-          <figcaption><h4>Hidden destinations</h4><p>Document lookup and lawyer search sat behind the full-screen menu.</p></figcaption>
-        </figure>
-        <figure>
-          <a class="evidence" data-enlarge href={sitePath("assets/work/audit-reader.webp")} aria-label="Enlarge legal document reader">
-            <img src={sitePath("assets/work/audit-reader.webp")} width="440" height="886" alt="Vietnamese resolution with two columns of official headings above the article text." loading="lazy">
-          </a>
-          <figcaption><h4>Dense document layouts</h4><p>Two columns squeezed official headings onto a phone screen.</p></figcaption>
-        </figure>
-        <figure>
-          <a class="evidence" data-enlarge href={sitePath("assets/work/audit-verification.webp")} aria-label="Enlarge verification screen">
-            <img src={sitePath("assets/work/audit-verification.webp")} width="440" height="848" alt="Invalid verification code alert displayed over the code entry dialog." loading="lazy">
-          </a>
-          <figcaption><h4>Stacked dialogs</h4><p>An invalid code opened an alert over the verification dialog.</p></figcaption>
-        </figure>
-      </div>
-      <h3 class="audit-label">Redesign</h3>
-      <div class="audit-gallery">
-        <figure><a class="evidence" data-enlarge href={sitePath("assets/work/v2/ask.webp")} aria-label="Enlarge the question screen"><img src={sitePath("assets/work/v2/ask.webp")} width="620" height="1344" alt="Question screen with five tabs along the bottom." loading="lazy"></a><figcaption><h4>Tabs instead of a menu</h4><p>Lookup, Lawyers, Ask, Requests and Profile stay on screen.</p></figcaption></figure>
-        <figure><a class="evidence" data-enlarge href={sitePath("assets/work/v2/read-law.webp")} aria-label="Enlarge the law reader"><img src={sitePath("assets/work/v2/read-law.webp")} width="620" height="1344" alt="Labour Code in a single column with one clause highlighted." loading="lazy"></a><figcaption><h4>One column, made for a phone</h4><p>The clause your answer cites is highlighted.</p></figcaption></figure>
-        <figure><a class="evidence" data-enlarge href={sitePath("assets/work/v2/create-account.webp")} aria-label="Enlarge the sign-up screen"><img src={sitePath("assets/work/v2/create-account.webp")} width="620" height="1344" alt="Phone number field with an error message directly below it." loading="lazy"></a><figcaption><h4>Errors where they happen</h4><p>The message sits under the field and says how to fix it.</p></figcaption></figure>
-      </div>
-    </div></section>
-    <section class="editorial-band"><div class="editorial-section wrap journey-section" id="flow">
-      <div class="vj-heading"><div><p class="eyebrow chapter-tag"><span>3</span>User flow</p><h2>A first job offer raises a question.</h2></div><p>A graduate is asked to hand over their original diploma. Here’s how that question travels through the prototype.</p></div>
-      <ProcessPipeline label="Contract question and consultation journey" steps={[
-        {
-          label: "Ask", title: "Ask about the contract",
-          description: "The graduate describes the clause in their own words. The assistant cites the relevant Labour Code article.",
-          screen: { image: "assets/work/v2/answer.webp", vector: "assets/work/v2/answer.webp", alt: "Contract question and cited assistant answer.", height: 1517 },
-        },
-        {
-          label: "Verify", title: "Check the source",
-          description: "The citation opens the article over the chat. If the article answers the question, the graduate can stop here and revisit the conversation later.",
-          screen: { image: "assets/work/v2/source.webp", vector: "assets/work/v2/source.webp", alt: "Article 17 of the Labour Code, opened from the answer.", height: 1517 },
-        },
-        {
-          label: "Handover", title: "Review the handover",
-          description: "For a second opinion, the graduate checks the summary, transcript and citations, compares lawyers and sends the brief.",
-          screen: { image: "assets/work/v2/share.webp", vector: "assets/work/v2/share.webp", alt: "Brief for the lawyer, with switches for what to share.", height: 1517 },
-        },
-      ]} />
-      <p class="direct-route">Someone ready to speak to a lawyer can open the directory directly. Once a lawyer accepts, the brief stays pinned in their chat.</p>
-      <section class="editorial-artifact">
-        <h3>Full user flow</h3>
-        <CaseDiagram title="User flow" src="assets/work/v2/flow.webp"
-          description="User flow. A legal question leads to an answer with sources. If that is enough, it ends there. If not, the reader checks what to share and chooses a lawyer, then chats and gets the contract back with changes. A direct route goes from the Lawyers tab to a booked call."
-          width={2100} height={1410} minWidth={900} />
-      </section>
-    </div></section>
-    <section class="editorial-band"><div class="editorial-section wrap" id="structure">
-      <div class="vj-heading"><div><p class="eyebrow chapter-tag"><span>4</span>Sitemap</p><h2>Five destinations in view.</h2></div><p>I moved the library and lawyer directory out of the full-screen menu. Lookup, Lawyers, Ask, Requests and Profile now share a persistent bottom bar.</p></div>
-      <section class="editorial-artifact">
-        <h3>Product sitemap</h3>
-        <CaseDiagram title="Product sitemap" src="assets/work/v2/map.webp"
-          description="Sitemap. Five tabs lead to their screens: Lookup, Lawyers, Ask, Requests and Profile. Account screens come before the tabs and can be skipped."
-          width={2100} height={1941} minWidth={900} />
-      </section>
-    </div></section>
-    <section class="editorial-band"><div class="editorial-section wrap" id="system">
-      <div class="vj-heading"><div><p class="eyebrow chapter-tag"><span>5</span>Design system</p><h2>A visual language for reading the law.</h2></div>
-        <p>Colour always means the same thing, and every status also has an icon and a word. Serif type is the law’s own words. Sans is the app explaining them.</p></div>
-
-      <section class="system-part" id="color-palette" aria-labelledby="palette-heading">
-        <h3 id="palette-heading">Colour</h3>
-        <dl class="color-collage">
-          <div style="--swatch: #1e40af"><dt>The AI</dt><dd>And anything you can tap <code>#1E40AF</code></dd></div>
-          <div style="--swatch: #0f766e"><dt>A lawyer</dt><dd>Always a real person <code>#0F766E</code></dd></div>
-          <div style="--swatch: #15803d"><dt>Allowed</dt><dd>Or still in force <code>#15803D</code></dd></div>
-          <div style="--swatch: #92400e"><dt>Depends</dt><dd>Check before you decide <code>#92400E</code></dd></div>
-          <div style="--swatch: #b91c1c"><dt>Not allowed</dt><dd>Or no longer in force <code>#B91C1C</code></dd></div>
-        </dl>
-      </section>
-
-      <section class="system-part" id="typography" aria-labelledby="type-heading">
-        <h3 id="type-heading">Typography</h3>
-        <div class="type-pair">
-          <figure class="type-law"><blockquote>Keep the employee’s original identity papers, diplomas or certificates.</blockquote><figcaption>Source Serif 4, the law</figcaption></figure>
-          <figure class="type-app"><blockquote>Employers can’t hold original diplomas or ID papers.</blockquote><figcaption>Be Vietnam Pro, the app</figcaption></figure>
+    <header class="nx-hero" id="overview">
+      <div class="nx-wrap nx-hero-grid">
+        <div class="nx-hero-copy">
+          <img class="nx-logo" src={sitePath("assets/work/audit/logo-on-dark.svg")} alt="VietJusticIA" width="220" height="48">
+          <h1>Can my employer keep my diploma?</h1>
+          <p>VietJusticIA answers legal questions, shows the law behind each answer and brings in a lawyer when you need one. I built the first version for my computing degree, then came back to redesign it.</p>
+          <div class="nx-actions"><a class="nx-button" href="#audit">Try the old app</a><a class="nx-quiet" href="#final">Skip to the final design</a></div>
         </div>
-      </section>
-
-      <section class="system-part" id="components" aria-labelledby="components-heading">
-        <h3 id="components-heading">Rules every screen follows</h3>
-        <ul class="system-rules">
-          <li><strong>12 px</strong> smallest text</li>
-          <li><strong>4.5:1</strong> contrast for text, apart from disabled buttons</li>
-          <li><strong>44 px</strong> for anything you can tap</li>
-          <li><strong>Every state</strong> drawn, from empty to error</li>
-        </ul>
-      </section>
-    </div></section>
-    <section class="editorial-band" id="wireframes" aria-labelledby="wireframes-title"><div class="editorial-section wrap">
-      <div class="vj-heading"><div><p class="eyebrow chapter-tag"><span>6</span>Wireframes</p><h2 id="wireframes-title">Reading order first, colour last.</h2></div><p>I settled what people read first before adding any colour. The final version then cut the text and gave each point its own verdict.</p></div>
-      <CaseDiagram title="Wireframe board" src="assets/work/v2/wire.webp"
-        description="Two screens shown as an outline, in greyscale, in first colour and as the final design, followed by the first 20 screens as outlines."
-        width={2100} height={3162} minWidth={900} />
-    </div></section>
-    <section class="editorial-section wrap journey-continuous" id="continuous-journey" aria-labelledby="journey-heading">
-      <svg class="journey-line-overlay" aria-hidden="true" focusable="false">
-        <path class="journey-path-progress" />
-        <circle class="journey-path-tip" r="5" fill="#1d4ed8" />
-      </svg>
-      <div class="vj-heading journey-intro" id="screens">
-        <div><p class="eyebrow chapter-tag"><span>7</span>Final design</p><h2 id="journey-heading">From a question to a lawyer.</h2></div>
-        <p>Follow the line through 24 of the 51 screens.</p>
+        <div class="nx-hero-art">
+          <span class="nx-pillar" aria-hidden="true"></span>
+          <span class="nx-keystone" aria-hidden="true"></span>
+          <img class="nx-phone" src={v2("answer")} width="620" height="1344" fetchpriority="high" alt="The redesigned app answers a contract question. Keeping an original diploma is marked Not allowed, with a link to Article 17.">
+        </div>
       </div>
-      <nav class="screen-index" aria-label="Journey chapters">
-        {journeyChapters.map(({ id, title }) => <a href={`#${id}`}>{title}</a>)}
-      </nav>
-      {journeyChapters.map(({ id, title, watermark, description, rows }) => (
-        <section class="journey-chapter" id={id} aria-labelledby={`${id}-heading`}>
-          <header class="journey-chapter-header">
-            <span class="journey-watermark" aria-hidden="true">{watermark}</span>
-            <div class="journey-chapter-copy">
-              <h3 id={`${id}-heading`}>{title}</h3>
-              <p>{description}</p>
+      <dl class="nx-wrap nx-facts">
+        <div><dt>Role</dt><dd>Solo product designer</dd></div>
+        <div><dt>Scope</dt><dd>Audit, structure, wireframes, identity, interface, prototype</dd></div>
+        <div><dt>Screens</dt><dd>51 in English, the main journey in Vietnamese</dd></div>
+        <div><dt>Tools</dt><dd>Figma</dd></div>
+      </dl>
+    </header>
+
+    <nav class="nx-nav" aria-label="On this page">
+      <div class="nx-wrap">{layers.filter(({ child }) => !child).map(({ id, label }) => <a href={`#${id}`} data-layer="group">{label}</a>)}</div>
+    </nav>
+
+    <section id="audit" class="nx-audit" aria-labelledby="audit-title">
+      <div class="nx-wrap nx-test" data-test>
+        {players.map(({ id, name, route }) => (
+          <div class={`nx-player is-${id}`} data-player={id}>
+            <p class="nx-player-name">{name}</p>
+            <div class="nx-device" data-device>
+              {route.map((screen, index) => (
+                <div class="nx-screen" data-screen hidden={index > 0}>
+                  <img src={screen.src} alt={screen.alt} width={id === "old" ? 684 : 620} height={id === "old" ? 1395 : 1344} draggable="false">
+                  {screen.spot && (
+                    <button type="button" data-spot aria-label={screen.label} class:list={[{ "is-drawn": screen.drawn }]}
+                      style={`left:${screen.spot[0]}%;top:${screen.spot[1]}%;width:${screen.spot[2]}%;height:${screen.spot[3]}%`}>
+                      {screen.drawn && <span lang="vi">Bắt đầu cuộc trò chuyện</span>}
+                    </button>
+                  )}
+                </div>
+              ))}
             </div>
-          </header>
-          <div class="journey-rows">
-            {rows.map(({ label, screens }, rowIndex) => (
-              <div class="journey-row-group">
-                <p class="eyebrow journey-row-label">{label}</p>
-                <div class="journey-row" data-journey-columns={screens.length} style={`--journey-columns: ${screens.length}`}>
-                  {screens.map(([file, name, alt], column) => (
-                    <div class="journey-screen" style={`--journey-stagger: ${column * 44}px`}>
-                      <figure class="journey-step" data-journey-step data-journey-first={file === "welcome" ? "" : undefined}>
-                        <img class="journey-phone" src={sitePath(`assets/work/v2/${file}.webp`)}
-                          alt={alt} width="393" height="852" loading="lazy" decoding="async">
-                        <figcaption><span class="eyebrow journey-step-index">{String((rowIndex ? rows[0].screens.length : 0) + column + 1).padStart(2, "0")} ·</span> {name}</figcaption>
-                      </figure>
-                    </div>
-                  ))}
+          </div>
+        ))}
+        <div class="nx-brief">
+          <h2 id="audit-title">Your lawyer has replied. Open&nbsp;the&nbsp;chat.</h2>
+          <p>I traced this task when I audited my own app. Tap your way there on the original, then try the redesign.</p>
+          <div class="nx-scores">
+            {players.map(({ id, name, route }) => (
+              <div class={`nx-score is-${id}`} data-score={id}>
+                <p class="nx-count"><strong data-count>{route.length - 1}</strong> taps</p>
+                <p class="nx-score-name">{name}</p>
+                <ol>{route.filter(screen => screen.step).map(screen => <li>{screen.step}</li>)}</ol>
+                <div class="nx-controls" hidden>
+                  <button type="button" data-show>Show me</button>
+                  <button type="button" data-reset>Start again</button>
                 </div>
               </div>
             ))}
           </div>
-        </section>
-      ))}
+          <p class="nx-status" role="status" data-status></p>
+        </div>
+      </div>
+      <p class="nx-wrap nx-footnote">Original screens, with personal details covered. The last button only shows once a lawyer accepts, so I redrew it from the app’s code.</p>
+
+      <div class="nx-wrap nx-finding">
+        <div class="nx-wipe" data-wipe data-direct>
+          <div class="nx-wipe-stage">
+            <img class="is-old" src={sitePath("assets/work/audit-reader.webp")} width="440" height="886" loading="lazy" alt="Original reader: a resolution with its official headings squeezed into two columns.">
+            <img src={v2("read-law")} width="620" height="1344" loading="lazy" alt="Redesigned reader: Article 17 in one column with the cited clause highlighted.">
+            <span class="nx-wipe-line" aria-hidden="true"></span>
+          </div>
+          <input type="range" min="0" max="1" step="0.01" value="0.5" aria-label="Compare the original reader with the redesign">
+          <p class="nx-wipe-ends" aria-hidden="true"><span>Original</span><span>Redesign</span></p>
+        </div>
+        <div class="nx-finding-copy">
+          <h3>The law was there, but hard to read.</h3>
+          <p>The original reader copied the printed page, so two columns of official headings were squeezed onto a phone. Now there is one column, and the clause your answer cites is highlighted.</p>
+          <p class="nx-hint">Drag across the phone to compare. The two screens show different documents.</p>
+        </div>
+      </div>
+
+      <div class="nx-wrap nx-finding is-flipped">
+        <div class="nx-stack" data-inview role="img" aria-label="One original screen pulled apart into three layers: the sign-up form, a code dialog on top of it, and an error alert on top of that.">
+          <div class="nx-stack-layer is-form"><img src={old("stack-form")} width="440" height="848" alt="" loading="lazy"><i></i><b>1. Sign-up form</b></div>
+          <div class="nx-stack-layer is-dialog"><img src={old("stack-dialog")} width="440" height="848" alt="" loading="lazy"><i></i><b>2. Code dialog</b></div>
+          <div class="nx-stack-layer is-alert"><img src={old("stack-alert")} width="440" height="848" alt="" loading="lazy"><b>3. Error alert</b></div>
+        </div>
+        <div class="nx-finding-copy">
+          <h3>One wrong digit, three layers deep.</h3>
+          <p>A mistyped code opened an alert, on top of a dialog, on top of the form. The alert covered the field you needed to fix. The redesign puts the message under the field and says what’s wrong.</p>
+          <div class="nx-field" aria-label="Redesigned field with its error message" role="img">
+            <span>Phone number</span><strong>0905 123 45</strong><em>This number is one digit short.</em>
+          </div>
+          <p class="nx-hint">I also counted four styles of field and three kinds of tab. There is now one set.</p>
+        </div>
+      </div>
     </section>
-    <section class="editorial-band vj-outcome" id="outcome" aria-labelledby="outcome-title"><img class="outcome-photo" src={sitePath("assets/work/v2/in-hand.webp")} width="1500" height="1125" alt="Hands holding a phone with a contract answer open." loading="lazy"><div class="editorial-section wrap vj-split">
-      <div><p class="eyebrow chapter-tag"><span>8</span>Outcome</p><h2 id="outcome-title">One case from question to consultation.</h2></div>
-      <div><p>The graduate can leave with the cited law or send a reviewed brief to a lawyer. When the consultation begins, the lawyer already has the question and the sources behind it.</p>
-      <p>I haven’t tested it with real users yet. That’s the next step, along with having a lawyer check the translations.</p>
-      <a class="primary-link" href={links.behance}>See the full case study on Behance</a></div>
-    </div></section>
+
+    <section id="structure" class="nx-structure" aria-labelledby="structure-title">
+      <div class="nx-wrap">
+        <div class="nx-head"><h2 id="structure-title">I took the menu apart and built a tab bar.</h2><p>Every main task now has a permanent place at the bottom of the screen. Asking is in the middle, and you don’t need an account to do it.</p></div>
+        <ul class="nx-tabs" role="list">
+          {tabs.map(({ name, icon, items }) => (
+            <li class:list={[{ "is-ask": name === "Ask" }]}>
+              <ul role="list">{items.map(item => <li>{item}</li>)}</ul>
+              <p><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg><span>{name}</span></p>
+            </li>
+          ))}
+        </ul>
+        <figure class="nx-flow">
+          <figcaption><h3>Ask first. Bring in a lawyer if you need one.</h3></figcaption>
+          <div role="region" aria-label="User flow" tabindex="0">
+            <img src={v2("flow")} width="2100" height="1410" loading="lazy" alt="User flow. A legal question leads to an answer with sources. If that is enough, it ends there. If not, the reader checks what to share and chooses a lawyer, then chats and gets the contract back with changes. A direct route goes from the Lawyers tab to a booked call.">
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="wireframes" class="nx-wire" aria-labelledby="wire-title">
+      <div class="nx-wrap nx-finding is-flipped">
+        <div class="nx-wipe" data-wipe>
+          <div class="nx-wipe-stage">
+            <img src={old("wire-outline")} width="566" height="1231" loading="lazy" alt="Stage 1: outline of the answer screen.">
+            <img src={old("wire-grey")} width="566" height="1231" loading="lazy" alt="Stage 2: the same screen in greyscale.">
+            <img src={old("wire-colour")} width="566" height="1231" loading="lazy" alt="Stage 3: the first version in colour.">
+            <img src={v2("answer")} width="620" height="1344" loading="lazy" alt="Stage 4: the final screen, with less text and a verdict on each point.">
+            <span class="nx-wipe-line" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="nx-finding-copy">
+          <h2 id="wire-title">Reading order first, colour last.</h2>
+          <p>I settled what people read first before adding any colour. The biggest change came at the end: I cut the long answer into separate points and gave each one a verdict.</p>
+          <div class="nx-stages">
+            <input type="range" min="0" max="3" step="0.01" value="2.5" aria-label="Move from outline to final design" data-stage-range>
+            <div>{["Outline", "Greyscale", "First colour", "Final"].map((name, index) => <button type="button" data-stage={index}>{name}</button>)}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="system" class="nx-system" aria-labelledby="system-title">
+      <div class="nx-wrap">
+        <div class="nx-head"><h2 id="system-title">Every colour and typeface has one job.</h2><p>Someone worried about a contract shouldn’t have to decode the screen as well. These two screens carry most of the rules.</p></div>
+        <div class="nx-anatomy">
+          <div class="nx-pinned"><img class="nx-phone" src={v2("answer")} width="620" height="1344" loading="lazy" alt="Answer screen with three numbered details."><b style="left:-3%;top:36.8%">1</b><b style="left:-3%;top:59.4%">2</b><b style="left:61%;top:59.4%">3</b></div>
+          <ol class="nx-notes">
+            <li><h3>The verdict comes first</h3><p>One bold sentence says what to do. The reasons follow.</p></li>
+            <li><h3>Colour never works alone</h3><p>Every status also has an icon and a word.</p></li>
+            <li><h3>Blue means you can tap it</h3><p>Each article link opens the law over the chat.</p></li>
+            <li><h3 class="is-law">Serif is the law speaking</h3><p>Sans serif is the app explaining it.</p></li>
+            <li><h3>Vietnamese is the original</h3><p>A translation always links back to the official text.</p></li>
+          </ol>
+          <div class="nx-pinned"><img class="nx-phone" src={v2("source")} width="620" height="1344" loading="lazy" alt="Article 17 opened over the chat, with two numbered details."><b style="left:-3%;top:52.5%">4</b><b style="left:98%;top:85.4%">5</b></div>
+        </div>
+        <ul class="nx-colours" role="list">
+          {colours.map(([name, use, hex]) => <li style={`--c:${hex}`}><strong>{name}</strong><span>{use}</span></li>)}
+        </ul>
+        <p class="nx-rules">On every screen, text is at least <strong>12 px</strong> with <strong>4.5:1</strong> contrast, apart from disabled buttons. Anything you can tap is at least <strong>44 px</strong>.</p>
+      </div>
+    </section>
+
+    <div id="final">
+      <section id="ask" class="nx-band is-blue" aria-labelledby="ask-title" data-inview data-line>
+        <span class="nx-ghost" aria-hidden="true">Ask</span>
+        <div class="nx-wrap">
+          <div class="nx-head"><h2 id="ask-title">Ask, then check the law yourself.</h2><p>Describe the problem in your own words. Each point in the answer links to the article behind it.</p></div>
+          <div class="nx-trio">
+            {[["ask", "Question box with common questions below."], ["answer", "Answer with a verdict and an article for each point."], ["source", "Article 17 opened over the chat."]].map(([name, alt]) => <img class="nx-phone" data-stop src={v2(name)} alt={alt} width="620" height="1344" loading="lazy">)}
+          </div>
+        </div>
+      </section>
+
+      <section class="nx-band is-gold" aria-labelledby="unsure-title">
+        <div class="nx-wrap nx-duo">
+          <div><h2 id="unsure-title">“I can’t answer this yet.”</h2><p>Some questions depend on facts the AI doesn’t have. So it says that, lists what would help and offers a lawyer who can read the lease.</p></div>
+          <img class="nx-phone is-cropped" src={v2("not-sure")} alt="The AI says it can’t answer a deposit question yet and lists what would help." width="620" height="1344" loading="lazy">
+        </div>
+      </section>
+
+      <section id="lawyer" class="nx-band is-teal" aria-labelledby="lawyer-title" data-inview data-line>
+        <span class="nx-ghost" aria-hidden="true">Lawyer</span>
+        <div class="nx-wrap">
+          <div class="nx-head"><h2 id="lawyer-title">Then a person takes over.</h2><p>You choose what to send, see why each lawyer fits and know the price before you decide.</p></div>
+          <div class="nx-trio">
+            {[["share", "The brief, with switches for what to share."], ["choose-lawyer", "Lawyers compared by fit, next free call and price."], ["brief-sent", "Confirmation with what happens next."]].map(([name, alt]) => <img class="nx-phone" data-stop src={v2(name)} alt={alt} width="620" height="1344" loading="lazy">)}
+          </div>
+        </div>
+      </section>
+
+      <section class="nx-band is-plain" aria-labelledby="contract-title">
+        <div class="nx-wrap nx-duo is-contract">
+          <img class="nx-phone" src={v2("contract-changes")} alt="Contract changes, with old and new wording for each clause." width="620" height="1344" loading="lazy">
+          <div>
+            <h2 id="contract-title">The contract comes back marked up.</h2>
+            <p>Old wording, new wording and the article behind the change. That’s something you can send to HR.</p>
+            <div class="nx-clause"><p><del>The employee hands over the original diploma until the contract ends.</del></p><p><ins>The employee shows the original diploma and gives a certified copy.</ins></p><small>Labour Code 2019, Article 17</small></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="changes" class="nx-band is-lilac" aria-labelledby="change-title">
+        <div class="nx-wrap nx-duo">
+          <div><h2 id="change-title">When a law changes, the app says so.</h2><p>Every law shows whether it applies today. If your case could run past the date a new one starts, you’re told to read both.</p>
+            <ul class="nx-statuses" role="list"><li class="is-ok">In force</li><li class="is-soon">Changes on 1 July 2027</li><li class="is-over">No longer in force</li></ul></div>
+          <img class="nx-phone is-cropped" src={v2("law-changing")} alt="Land Law 2024 with a notice that a new law starts on 1 July 2027." width="620" height="1344" loading="lazy">
+        </div>
+      </section>
+
+      <section id="journey" class="nx-rest" aria-labelledby="rest-title">
+        <div class="nx-rest-view">
+        <div class="nx-wrap"><h2 id="rest-title">More of the journey</h2></div>
+        <div class="nx-strip" role="region" aria-labelledby="rest-title" tabindex="0"><div class="nx-track">
+          {rest.map(([name, label]) => <figure><img class="nx-phone" src={v2(name)} alt={`${label} screen.`} width="620" height="1344" loading="lazy" draggable="false"><figcaption>{label}</figcaption></figure>)}
+        </div></div>
+        <div class="nx-wrap nx-progress" aria-hidden="true"><i></i></div>
+        </div>
+      </section>
+    </div>
+
+    <section id="outcome" class="nx-outcome" aria-labelledby="outcome-title">
+      <img src={v2("in-hand")} width="1500" height="1125" alt="Hands holding a phone with a contract answer open." loading="lazy">
+      <div>
+        <h2 id="outcome-title">No. And now you can show them why.</h2>
+        <p>The graduate leaves with the article to quote, or with a lawyer who already has the question, the contract and the sources.</p>
+        <p>I haven’t tested this with users yet. That comes next, along with asking a lawyer to check the translations and the summaries of newer laws.</p>
+        <div class="nx-actions"><a class="nx-button" href={links.behance}>Full case study on Behance</a><a class="nx-quiet" href={sitePath("vietjusticia-platform.html")}>See the original platform</a></div>
+      </div>
+    </section>
   </main>
-  <dialog class="art-viewer" aria-label="Enlarged project artwork"><div class="viewer-bar"><span id="viewer-title"></span><button type="button" autofocus>Close</button></div><div class="viewer-image"><img alt=""><object type="image/svg+xml" hidden></object></div><a class="viewer-original" href="#">Open image at full size</a></dialog>
-  <footer class="footer wrap"><a href={sitePath("vietjusticia-platform.html")}>Explore the original platform</a><a href="#top">Back to top</a></footer>
 </SiteLayout>

@@ -17,11 +17,16 @@ const layers = [...document.querySelectorAll("[data-layer]")]
 if (layers.length) {
   const update = onNextFrame(() => {
     let current = null;
-    for (const layer of layers) if (layer.section.getBoundingClientRect().top <= innerHeight * .4) current = layer;
+    let deepest = -Infinity;
+    for (const layer of layers) {
+      const { top } = layer.section.getBoundingClientRect();
+      if (top <= innerHeight * .4 && top >= deepest) { current = layer; deepest = top; }
+    }
     if (innerHeight + scrollY >= root.scrollHeight - 4) current = layers.at(-1);
     if (!current && layers[0].link.closest(".layers")) current = layers[0];
-    for (const { link } of layers) {
-      if (link === current?.link) link.setAttribute("aria-current", "true");
+    for (const { link, section } of layers) {
+      const inGroup = link.dataset.layer === "group" && section.contains(current?.section ?? null);
+      if (section === current?.section || inGroup) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     }
   });
